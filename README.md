@@ -11,23 +11,60 @@ Please have a look and send feedback.
 
 ## Look at it on your computer
 
-You need:
+### 1. Install Node.js (once)
 
-- **Node.js 18 or newer:** download the "LTS" version from [nodejs.org](https://nodejs.org) and install it
-  (default options). Nothing else needs to be installed.
-- **An internet connection:** the preview loads the current pages and images from haislab.com.
-- **This repository:** with Git, `git clone <this repository's URL>`; or on GitHub click **Code → Download ZIP**
-  and unzip it.
+Download the **LTS** version from [nodejs.org](https://nodejs.org) and install it with the default options.
+Nothing else is needed. To check that it worked, open a terminal (see step 3) and type `node -v`: it should
+print a version number of 18 or higher.
 
-Then open a terminal in the repository folder (Windows: right-click the folder → *Open in Terminal*;
-Mac: *Terminal*, then `cd` into the folder) and run:
+### 2. Get the project
+
+**Option A, with Git** (recommended: updates are one command away). Open a terminal and run:
+
+```
+git clone https://github.com/Braechiii/haislab-website.git
+cd haislab-website
+```
+
+No Git yet? Get it from [git-scm.com](https://git-scm.com/downloads) (default options), or use option B.
+
+**Option B, without Git:** on [github.com/Braechiii/haislab-website](https://github.com/Braechiii/haislab-website)
+click the green **Code** button, then **Download ZIP**. Unzip it; you get a folder called
+`haislab-website-main`.
+
+### 3. Open a terminal in the project folder
+
+- **Windows:** open the folder in File Explorer, right-click an empty spot inside it and choose
+  **Open in Terminal**.
+- **Mac:** open the **Terminal** app, type `cd ` (with a space), drag the folder into the window and press Enter.
+
+If you used option A, you are already in the right folder.
+
+### 4. Start the preview
 
 ```
 npm run preview
 ```
 
-When it says `HAIS Lab local copy: http://localhost:8080`, open **http://localhost:8080** in your browser.
-Stop the preview with **Ctrl+C**. Next time, `npm start` is enough (it skips the download step).
+The first start downloads the current pages from haislab.com and builds the preview (about half a minute).
+When the terminal shows `HAIS Lab local copy: http://localhost:8080`, open
+**[http://localhost:8080](http://localhost:8080)** in your browser. Keep the terminal open while you look
+around; press **Ctrl+C** in it to stop the preview.
+
+### Next time
+
+Open a terminal in the same folder and run `npm run preview` again (it fetches the latest pages).
+With option A, run `git pull` first to get the newest version of the redesign.
+
+### If something does not work
+
+| Message | What to do |
+|---|---|
+| `'npm' is not recognized` / `command not found: npm` | Node.js is missing, or the terminal was open during the installation: close the terminal, open a new one, try again. |
+| `npm ERR! enoent ... package.json` | The terminal is in the wrong folder: it must be the folder that contains `README.md` and `package.json`. |
+| `EADDRINUSE` / port 8080 in use | Another preview is still running: close the other terminal, or start with another port: `PORT=8081 npm start` (Mac) or `$env:PORT=8081; npm start` (Windows PowerShell), then open http://localhost:8081. |
+| `fetch failed` or `Live site unreachable` | The preview needs the internet: check your connection (and VPN) and run `npm run preview` again. |
+| `Repository not found` on `git clone` | Your GitHub account has no access yet: ask Jan for an invitation. |
 
 ## What is in this repository
 
