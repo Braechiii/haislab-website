@@ -46,6 +46,9 @@ If you used option A, you are already in the right folder.
 npm run preview
 ```
 
+On Windows, if PowerShell answers *"running scripts is disabled on this system"*, type `npm.cmd run preview`
+instead (same command, without the blocked PowerShell wrapper).
+
 The first start downloads the current pages from haislab.com and builds the preview (about half a minute).
 When the terminal shows `HAIS Lab local copy: http://localhost:8080`, open
 **[http://localhost:8080](http://localhost:8080)** in your browser. Keep the terminal open while you look
@@ -60,9 +63,10 @@ With option A, run `git pull` first to get the newest version of the redesign.
 
 | Message | What to do |
 |---|---|
+| `npm.ps1 cannot be loaded because running scripts is disabled` (Windows) | Use `npm.cmd` instead of `npm` (for example `npm.cmd run preview`), or use the Command Prompt instead of PowerShell. |
 | `'npm' is not recognized` / `command not found: npm` | Node.js is missing, or the terminal was open during the installation: close the terminal, open a new one, try again. |
 | `npm ERR! enoent ... package.json` | The terminal is in the wrong folder: it must be the folder that contains `README.md` and `package.json`. |
-| `EADDRINUSE` / port 8080 in use | Another preview is still running: close the other terminal, or start with another port: `PORT=8081 npm start` (Mac) or `$env:PORT=8081; npm start` (Windows PowerShell), then open http://localhost:8081. |
+| `EADDRINUSE` / port 8080 in use | Another preview is still running: close the other terminal, or start with another port: `PORT=8081 npm start` (Mac) or `$env:PORT=8081; npm.cmd start` (Windows PowerShell), then open http://localhost:8081. |
 | `fetch failed` or `Live site unreachable` | The preview needs the internet: check your connection (and VPN) and run `npm run preview` again. |
 | `Repository not found` on `git clone` | Your GitHub account has no access yet: ask Jan for an invitation. |
 
