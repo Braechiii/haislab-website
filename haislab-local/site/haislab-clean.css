@@ -1,0 +1,589 @@
+/* =====================================================================
+   HAIS Lab: design layer (26 Nov 2026)
+   Light and calm, after the colour setup of afclab.org: white pages, soft grey bands, deep navy ink and
+   one strong blue taken from the logo. Cards and bento tiles, generous space, Helvetica throughout. No black
+   surfaces: bands and the footer stay light; the one strong surface is the logo blue.
+   Self-contained: paste 1:1 into WordPress (Site Editor -> Styles -> ⋮ -> Additional CSS).
+   Font: Helvetica (owner's choice, 26 Nov 2026): Helvetica Neue / Helvetica where installed (Mac, iPhone),
+   Arial on Windows and Android. Nothing to install or load.
+
+   Palette "Bern Glacier" (Coolors-style, every text pair passes WCAG AA):
+     Midnight  #0B1B2E  headings, dark bands, footer
+     Slate     #3E4C5E  body text                          (9.1:1 on white)
+     Grey      #64748B  meta, captions                     (4.8:1 on white)
+     Mist      #F3F6FA  soft bands
+     Line      #E3E8EF  card borders
+     Ocean     #0A6EA8  links, buttons, labels             (5.4:1 on white)
+     Sky       #2BB8EE  logo cyan: decoration only
+     Ice       #E8F5FC  chips, tints
+
+   Classes used by the new blocks (Block -> Advanced -> Additional CSS class):
+   hais-eyebrow, hais-lead, hais-section, hais-band-soft, hais-band-dark, hais-band-accent, hais-card, hais-card-grid,
+   hais-card-grid-2, hais-card-meta, hais-card-people, hais-card-image, hais-chip, hais-chips, hais-project,
+   hais-research-projects, hais-tabs, hais-tab-panel, hais-figure, hais-figure-white, hais-split, hais-banner,
+   hais-bento, hais-tile, hais-tile-lead, hais-tile-award, hais-tile-places, hais-tile-half, hais-tile-kicker,
+   hais-tile-list, hais-facts, hais-award, hais-cta, hais-offer, hais-partners,
+   hais-partner-group, hais-partner-grid, hais-partner, hais-subhead, hais-next-talk, hais-talk-card,
+   hais-talk, hais-talk-grid, hais-talks-upcoming, hais-talk-date, hais-talk-who, hais-talk-title,
+   hais-talk-text, hais-more-link, hais-note, hais-team-grid, hais-person, hais-person-role,
+   hais-person-details, hais-avatar, hais-team-photo, hais-past-table, hais-home-team
+   ===================================================================== */
+
+/* ---------- 1. Tokens ------------------------------------------------ */
+:root {
+  --hl-ink: #0B1B2E;
+  --hl-text: #3E4C5E;
+  --hl-muted: #64748B;
+  --hl-bg: #FFFFFF;
+  --hl-mist: #F3F6FA;
+  --hl-line: #E3E8EF;
+  --hl-ocean: #0A6EA8;
+  --hl-ocean-dark: #085A8A;
+  --hl-sky: #2BB8EE;
+  --hl-ice: #E8F5FC;
+  --hl-on-dark: #F3F6FA;
+  --hl-on-dark-muted: #A9B6C7;
+
+  --hl-font-head: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hl-font-text: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --hl-size-small: 0.875rem;                                    /* 14px meta       */
+  --hl-size-ui: 1rem;                                           /* 16px UI         */
+  --hl-size-body: 1.0625rem;                                    /* 17px text       */
+  --hl-size-lead: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);    /* 18-21px lead    */
+  --hl-size-title: clamp(1.1875rem, 1.05rem + 0.4vw, 1.375rem); /* 19-22px cards   */
+  --hl-size-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);       /* 22-28px         */
+  --hl-size-h2: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem);       /* 30-44px         */
+  --hl-size-h1: clamp(2.375rem, 1.7rem + 2.6vw, 3.75rem);       /* 38-60px         */
+
+  --hl-radius: 14px;
+  --hl-radius-sm: 10px;
+  --hl-pill: 999px;
+  --hl-shadow: 0 1px 2px rgba(11, 27, 46, 0.04), 0 8px 24px -12px rgba(11, 27, 46, 0.12);
+  --hl-shadow-hover: 0 2px 6px rgba(11, 27, 46, 0.06), 0 20px 40px -16px rgba(11, 27, 46, 0.22);
+  --hl-section: clamp(4rem, 2.8rem + 4vw, 7rem);
+  --hl-gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+  --hl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* WordPress: widths and the theme presets follow the palette. */
+  --wp--style--global--content-size: 720px;
+  --wp--style--global--wide-size: 1240px;
+  --wp--preset--color--base: var(--hl-bg);
+  --wp--preset--color--base-2: var(--hl-mist);
+  --wp--preset--color--contrast: var(--hl-ink);
+  --wp--preset--color--contrast-2: var(--hl-muted);
+  --wp--preset--color--contrast-3: var(--hl-line);
+  --wp--preset--color--accent: var(--hl-ice);
+  --wp--preset--color--accent-2: var(--hl-ocean);
+  --wp--preset--color--accent-3: var(--hl-ocean);
+  --wp--preset--color--accent-4: var(--hl-ice);
+  --wp--preset--color--accent-5: var(--hl-mist);
+  --wp--preset--font-family--heading: var(--hl-font-head);
+  --wp--preset--font-family--body: var(--hl-font-text);
+  --wp--preset--font-size--small: var(--hl-size-small);
+  --wp--preset--font-size--medium: var(--hl-size-body);
+  --wp--preset--font-size--large: var(--hl-size-lead);
+  --wp--preset--font-size--x-large: var(--hl-size-h2);
+  --wp--preset--font-size--xx-large: var(--hl-size-h2);
+}
+
+/* ---------- 2. Base -------------------------------------------------- */
+html, body { overflow-x: clip; }
+html body {
+  background: var(--hl-bg);
+  color: var(--hl-text);
+  font-family: var(--hl-font-text);
+  font-size: var(--hl-size-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--hl-ice); color: var(--hl-ink); }
+body :focus-visible { outline: 2px solid var(--hl-ocean); outline-offset: 3px; border-radius: 4px; }
+body :where(p, li, td, th, figcaption) { font-family: var(--hl-font-text); }
+body :where(p, li) :where(strong, b) { font-weight: 600; color: var(--hl-ink); }
+body :where(strong, b) :where(strong, b) { font-weight: inherit; }
+body p.wp-block-paragraph:empty { display: none; }
+body a:not(.wp-element-button) {
+  color: var(--hl-ocean);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s;
+}
+body a:not(.wp-element-button):hover { color: var(--hl-ocean-dark); }
+body .wp-block-list li + li { margin-top: 0.4em; }
+body .wp-block-list li::marker { color: var(--hl-sky); }
+body .is-style-checkmark-list li::before { color: var(--hl-ocean); }
+
+/* ---------- 3. Type -------------------------------------------------- */
+body :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--hl-font-head);
+  font-style: normal;
+  color: var(--hl-ink);
+  text-wrap: balance;
+}
+body :where(.hais-band-dark) :where(h1, h2, h3, h4) { color: var(--hl-on-dark); }
+body h1.wp-block-heading,
+body h1.wp-block-post-title { font-size: var(--hl-size-h1) !important; font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; }
+body h1.wp-block-heading + h1.wp-block-heading { margin-top: 0; }
+body h2.wp-block-heading { font-size: var(--hl-size-h2) !important; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+body .wp-block-column:not(:only-child) h2.wp-block-heading,
+body h3.wp-block-heading { font-size: var(--hl-size-h3) !important; font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
+body h4.wp-block-heading { font-size: var(--hl-size-title) !important; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+body .hais-lead { font-size: var(--hl-size-lead) !important; line-height: 1.55; color: var(--hl-text); }
+body .has-small-font-size,
+body figcaption,
+body .wp-element-caption { font-size: var(--hl-size-small) !important; line-height: 1.5; color: var(--hl-muted); font-style: normal; }
+body p.has-small-font-size:has(> strong:only-child) { font-size: var(--hl-size-ui) !important; font-weight: 600; color: var(--hl-ink); }
+
+/* Section label (as on afclab.org): small label in the logo blue, led by a short cyan dash. */
+body .hais-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--hl-font-head);
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--hl-ocean);
+  margin-bottom: 0 !important;
+}
+body .hais-eyebrow::before { content: ""; width: 1.5rem; height: 2px; border-radius: 2px; background: var(--hl-sky); flex: none; }
+body .hais-eyebrow.has-text-align-center { justify-content: center; }
+body .hais-eyebrow + :where(h1, h2, h3) { margin-top: 0.75rem !important; }
+body .hais-band-dark .hais-eyebrow { color: var(--hl-sky); }
+
+/* Page titles: centred, generous, the lead under them. */
+body main > .wp-block-group:first-child:has(> h1.wp-block-post-title) { padding-top: clamp(3rem, 2rem + 4vw, 6rem); }
+body .entry-content > p.hais-lead:first-child { text-align: center; margin-top: 1.25rem; color: var(--hl-muted); }
+body .entry-content > p.hais-lead:first-child + p { text-align: center; color: var(--hl-muted); }
+
+/* ---------- 4. Header ------------------------------------------------ */
+body header.wp-block-template-part {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* Solid on purpose: a backdrop-filter here would trap the full-screen mobile menu inside the header. */
+  background: var(--hl-bg);
+  border-bottom: 1px solid var(--hl-line);
+}
+body header.wp-block-template-part > .wp-block-group { padding-top: 0.875rem !important; padding-bottom: 0.875rem !important; }
+body .wp-block-site-title { font-family: var(--hl-font-head); font-size: 1.125rem !important; font-weight: 700; letter-spacing: 0.04em; }
+body .wp-block-site-title a:not(.wp-element-button) { color: var(--hl-ink); text-decoration: none; }
+body header .wp-block-navigation { font-family: var(--hl-font-head); font-size: var(--hl-size-ui); font-weight: 600; }
+body header .wp-block-navigation a.wp-block-navigation-item__content { color: var(--hl-text); text-decoration: none; }
+body header .wp-block-navigation a.wp-block-navigation-item__content:hover { color: var(--hl-ink); }
+@media (min-width: 600px) {
+  body header .wp-block-navigation__container { gap: 2rem !important; }
+  body header .wp-block-navigation__container > .wp-block-navigation-item > a.wp-block-navigation-item__content { position: relative; padding-block: 0.35rem; }
+  body header .wp-block-navigation__container > .wp-block-navigation-item > a.wp-block-navigation-item__content::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--hl-sky);
+    opacity: 0;
+    transition: opacity 0.2s var(--hl-ease);
+  }
+  body header .wp-block-navigation__container > .current-menu-item > a.wp-block-navigation-item__content { color: var(--hl-ink); }
+  body header .wp-block-navigation__container > .current-menu-item > a.wp-block-navigation-item__content::after,
+  body header .wp-block-navigation__container > .wp-block-navigation-item > a.wp-block-navigation-item__content:hover::after { opacity: 1; }
+}
+body .wp-block-navigation__responsive-container.is-menu-open { background-color: var(--hl-bg) !important; color: var(--hl-ink) !important; }
+body .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; padding-block: 0.35rem !important; }
+
+/* ---------- 5. Buttons ----------------------------------------------- */
+body .wp-element-button,
+body .wp-block-button__link {
+  font-family: var(--hl-font-head);
+  font-size: var(--hl-size-ui) !important;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.85em 1.5em;
+  border: 1px solid var(--hl-ocean);
+  border-radius: var(--hl-pill);
+  background-color: var(--hl-ocean);
+  color: #FFFFFF;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.2s, transform 0.2s var(--hl-ease);
+}
+body .wp-element-button:hover,
+body .wp-block-button__link:hover {
+  background-color: var(--hl-ocean-dark);
+  border-color: var(--hl-ocean-dark);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -10px rgba(10, 110, 168, 0.6);
+  transform: translateY(-1px);
+}
+body .is-style-outline > .wp-block-button__link { background-color: transparent; color: var(--hl-ocean); border-color: var(--hl-ocean); }
+body .is-style-outline > .wp-block-button__link:hover { background-color: var(--hl-ice); color: var(--hl-ocean-dark); box-shadow: none; }
+body .hais-band-dark .wp-block-button__link { background-color: var(--hl-sky); border-color: var(--hl-sky); color: var(--hl-ink); }
+body .hais-band-dark .wp-block-button__link:hover { background-color: #FFFFFF; border-color: #FFFFFF; color: var(--hl-ink); }
+/* Accent band (call to action): the logo blue, white text, a white button. */
+body .hais-band-accent { background: linear-gradient(120deg, var(--hl-ocean-dark), var(--hl-ocean) 60%, #0C83C2) !important; color: #FFFFFF; padding-top: var(--hl-section) !important; padding-bottom: var(--hl-section) !important; margin-top: var(--hl-section) !important; }
+body .hais-band-accent :where(h2, h3, p) { color: #FFFFFF; }
+body .hais-band-accent .wp-block-button__link { background-color: #FFFFFF; border-color: #FFFFFF; color: var(--hl-ocean-dark); }
+body .hais-band-accent .wp-block-button__link:hover { background-color: var(--hl-ice); border-color: var(--hl-ice); color: var(--hl-ink); }
+
+/* ---------- 6. Images ------------------------------------------------ */
+body .wp-block-image.is-style-rounded img,
+body .wp-block-image.alignwide img,
+body .wp-block-image.alignfull img,
+body .hais-banner img { border-radius: var(--hl-radius) !important; }
+body .wp-block-cover.has-parallax { min-height: clamp(240px, 30vw, 420px) !important; }
+body .wp-block-cover.has-parallax:not(.alignfull) { border-radius: var(--hl-radius); overflow: hidden; }
+body .wp-block-cover.has-parallax .wp-block-spacer { display: none; }
+body .wp-block-cover__image-background.has-parallax { background-attachment: scroll !important; background-size: cover !important; }
+body .wp-block-cover.has-parallax + .wp-block-spacer { display: none; }
+body .hais-banner img { width: 100%; max-height: 380px; object-fit: cover; }
+body .hais-banner { margin-block: 3rem !important; }
+body .hais-figure { margin: 0; }
+body .hais-figure img { border-radius: var(--hl-radius-sm) !important; }
+body .hais-figure-white { background: var(--hl-bg); border: 1px solid var(--hl-line); border-radius: var(--hl-radius); padding: clamp(1rem, 2vw, 2rem); box-shadow: var(--hl-shadow); }
+body .hais-figure figcaption { margin-top: 1rem; text-align: center; }
+body hr.wp-block-separator { border: 0; height: 1px; opacity: 1; background-color: var(--hl-line) !important; color: var(--hl-line) !important; }
+
+/* ---------- 7. Bands and sections ------------------------------------ */
+body :is(main, .wp-site-blocks) > .wp-block-group.alignfull,
+body .hais-band-soft,
+body .hais-band-dark { padding-top: var(--hl-section) !important; padding-bottom: var(--hl-section) !important; }
+body .wp-block-group.alignfull > .wp-block-group.alignfull { padding: 0 !important; }
+body .wp-block-group.alignfull:not(:has(*)) { display: none; }
+body .hais-band-soft { background-color: var(--hl-mist) !important; margin-top: var(--hl-section) !important; }
+body .hais-band-dark { background-color: var(--hl-ink) !important; color: var(--hl-on-dark); margin-top: var(--hl-section) !important; }
+/* The homepage quote band: a light ice band instead of black, ink text. */
+body .has-contrast-background-color { background-color: var(--hl-ice) !important; }
+body .has-contrast-background-color,
+body .has-contrast-background-color :where(p, h2, h3, strong) { color: var(--hl-ink) !important; }
+body .has-contrast-background-color .has-small-font-size { color: var(--hl-muted) !important; }
+body .hais-section { margin-top: var(--hl-section) !important; }
+body .hais-section > * + * { margin-top: 1.25rem; }
+body .hais-section > .wp-block-image,
+body .hais-section > figure { margin-top: 2.5rem !important; }
+body .entry-content > .hais-eyebrow.alignwide { margin-top: var(--hl-section) !important; }
+body .entry-content > .hais-eyebrow + h2 + p,
+body .entry-content > .hais-eyebrow + h2 + .wp-block-group { margin-top: 1.25rem; }
+body .entry-content > .hais-eyebrow + .alignwide,
+body .entry-content > h2.alignwide + .wp-block-group,
+body .entry-content > p.alignwide + .wp-block-group { margin-top: 2rem !important; }
+body .hais-split { align-items: center !important; gap: clamp(2rem, 5vw, 5rem) !important; }
+body .hais-split .hais-eyebrow + h2 + p { margin-top: 1.25rem; }
+/* The page ends on a band: run it into the footer. */
+body .entry-content > .wp-block-group.alignfull:last-child { margin-bottom: 0 !important; }
+body:has(.entry-content > .wp-block-group.alignfull:last-child) main { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+
+/* ---------- 8. Cards ------------------------------------------------- */
+body .hais-card {
+  position: relative;
+  background: var(--hl-bg);
+  border: 1px solid var(--hl-line);
+  border-radius: var(--hl-radius);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  box-shadow: var(--hl-shadow);
+  transition: transform 0.25s var(--hl-ease), box-shadow 0.25s var(--hl-ease), border-color 0.25s;
+}
+body .hais-card > * { margin-top: 0; margin-bottom: 0; }
+body .hais-card > * + * { margin-top: 0.75rem !important; }
+body .hais-card:hover { transform: translateY(-3px); box-shadow: var(--hl-shadow-hover); border-color: #CFE3F0; }
+body .hais-card h3.wp-block-heading { font-size: var(--hl-size-title) !important; line-height: 1.3; letter-spacing: -0.015em; }
+body .hais-card h3 a:not(.wp-element-button) { color: var(--hl-ink); text-decoration: none; }
+/* The whole project card is the link. */
+body .hais-project h3 a:not(.wp-element-button)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+body .hais-project:hover h3 a:not(.wp-element-button) { color: var(--hl-ocean); }
+body .hais-card p:not(.hais-card-meta):not(.hais-card-people):not(.hais-chips) { font-size: 0.96875rem; line-height: 1.6; }
+body .hais-card-meta { font-size: var(--hl-size-small) !important; color: var(--hl-muted); line-height: 1.5; }
+body .hais-card-people { font-size: var(--hl-size-small) !important; color: var(--hl-muted); padding-top: 0.75rem; border-top: 1px solid var(--hl-line); margin-top: auto !important; }
+body .hais-project { display: flex; flex-direction: column; }
+/* Different sizes: the first project of each tab is featured across two columns. */
+@media (min-width: 1001px) {
+  body .hais-tab-panel .hais-card-grid > .hais-project:first-child { grid-column: span 2; background: linear-gradient(160deg, var(--hl-bg) 40%, var(--hl-ice)); }
+  body .hais-tab-panel .hais-card-grid > .hais-project:first-child h3.wp-block-heading { font-size: var(--hl-size-h3) !important; max-width: 28ch; }
+  /* With the first card two wide, a lone last card fills its row (n = 3k) or the two free columns (n = 3k + 1). */
+  body .hais-tab-panel .hais-card-grid > .hais-project:last-child:nth-child(3n) { grid-column: span 3; }
+  body .hais-tab-panel .hais-card-grid > .hais-project:last-child:nth-child(3n + 1) { grid-column: span 2; }
+}
+body .hais-chip {
+  display: inline-block;
+  margin: 0 0.25rem 0.25rem 0;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--hl-pill);
+  background: var(--hl-ice);
+  color: var(--hl-ocean);
+  font-family: var(--hl-font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+body .hais-card-meta .hais-chip { margin-right: 0.5rem; }
+body .hais-card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: var(--hl-gap) !important;
+}
+body .hais-card-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+body .hais-card-grid > * { margin: 0 !important; }
+@media (max-width: 1000px) { body .hais-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 680px) { body .hais-card-grid, body .hais-card-grid-2 { grid-template-columns: minmax(0, 1fr) !important; } }
+
+/* ---------- 9. Homepage (official layout) ---------------------------- */
+body.home main h1.wp-block-heading,
+body.home main h2.wp-block-heading.has-text-align-center,
+body.home main .wp-block-group:has(> h1.wp-block-heading) { max-width: 52rem !important; }
+body.home main .wp-block-group:has(> h1.wp-block-heading) > p { max-width: 600px !important; margin-inline: auto !important; color: var(--hl-text); }
+body.home main > .wp-block-group:first-child { padding-top: clamp(3rem, 2rem + 4vw, 6rem) !important; }
+
+/* News: date first, then the title; author and category hidden. */
+body .wp-block-query .wp-block-post { border-radius: var(--hl-radius-sm); transition: background-color 0.15s; }
+body .wp-block-query .wp-block-post:hover { background-color: var(--hl-mist); }
+body .wp-block-query .wp-block-post > hr.wp-block-separator { margin: 0 !important; }
+body .wp-block-query .wp-block-post .wp-block-columns { gap: 1.5rem; align-items: baseline !important; padding-inline: 0.75rem; }
+body .wp-block-query .wp-block-post .wp-block-column:first-child { flex: 1 1 0 !important; }
+body .wp-block-query .wp-block-post .wp-block-column:last-child { order: -1; flex: 0 0 8rem !important; }
+body .wp-block-query .wp-block-template-part p,
+body .wp-block-query .wp-block-post-author-name,
+body .wp-block-query .wp-block-post-terms { display: none; }
+body .wp-block-query .wp-block-post-date,
+body .wp-block-query .wp-block-post-date a:not(.wp-element-button) { color: var(--hl-ocean); font-family: var(--hl-font-head); font-weight: 700 !important; text-decoration: none; font-variant-numeric: tabular-nums; }
+body .wp-block-query .wp-block-post-title { font-size: var(--hl-size-title) !important; font-weight: 600; line-height: 1.35 !important; letter-spacing: -0.01em; }
+body .wp-block-query .wp-block-post-title a:not(.wp-element-button) { color: var(--hl-ink); text-decoration: none; }
+body .wp-block-query .wp-block-post-title a:not(.wp-element-button):hover { color: var(--hl-ocean); }
+body .wp-block-query-pagination { font-family: var(--hl-font-head); font-weight: 600; }
+@media (max-width: 781px) {
+  body .wp-block-query .wp-block-post .wp-block-columns { flex-wrap: wrap !important; gap: 0.25rem !important; padding-block: 0.5rem; }
+  body .wp-block-query .wp-block-post .wp-block-column:first-child,
+  body .wp-block-query .wp-block-post .wp-block-column:last-child { flex: 1 1 100% !important; }
+}
+
+/* Coming up: the next talk or reading group session as a raised card on the soft band. */
+body .hais-next-talk { gap: clamp(2rem, 5vw, 5rem) !important; align-items: center !important; }
+body .hais-talk-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--hl-bg);
+  border: 1px solid var(--hl-line);
+  border-radius: var(--hl-radius);
+  box-shadow: var(--hl-shadow-hover);
+  padding: clamp(1.5rem, 1rem + 1.8vw, 2.5rem);
+}
+body .hais-talk-card > * { margin-top: 0; margin-bottom: 0; }
+body .hais-talk-card > * + * { margin-top: 0.6rem !important; }
+body .hais-talk-card > .wp-block-buttons { margin-top: 1.5rem !important; }
+body .hais-talk-card h3.wp-block-heading { font-size: var(--hl-size-h3) !important; }
+body .hais-talk-date { display: inline-block; font-family: var(--hl-font-head); font-size: var(--hl-size-small) !important; font-weight: 700 !important; color: var(--hl-ocean) !important; }
+body .hais-talk-card .hais-talk-date { padding: 0.25rem 0.75rem; border-radius: var(--hl-pill); background: var(--hl-ice); }
+body .hais-talk-who { font-size: var(--hl-size-small) !important; color: var(--hl-muted); }
+body .hais-talk-title { font-weight: 600; }
+body .hais-talk-text { font-size: 0.96875rem; }
+body .hais-more-link a:not(.wp-element-button) { font-family: var(--hl-font-head); font-weight: 700; text-decoration: none; }
+body .hais-more-link a:not(.wp-element-button)::after { content: " \2192"; }
+body .hais-more-link a:not(.wp-element-button):hover { text-decoration: underline; }
+
+/* Quote band (dark) */
+body p.has-large-font-size { font-size: var(--hl-size-lead) !important; font-weight: 500; line-height: 1.5 !important; letter-spacing: -0.01em; }
+body .has-contrast-background-color p.has-large-font-size { max-width: 44rem; margin-inline: auto; font-family: var(--hl-font-head); font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem) !important; font-weight: 500; }
+body .has-contrast-background-color p.has-large-font-size em { font-style: normal; }
+body .has-contrast-background-color .wp-block-group.is-vertical > p.wp-block-paragraph:not(.has-small-font-size) { font-size: var(--hl-size-ui); font-weight: 600; }
+
+/* The two lead portraits as round avatars with a cyan ring. */
+body .hais-home-team .wp-block-image { text-align: center; margin-bottom: 1rem; }
+body .hais-home-team .wp-block-image img {
+  display: block;
+  width: 168px !important;
+  height: 168px !important;
+  margin-inline: auto;
+  border-radius: 50% !important;
+  object-fit: cover;
+  object-position: 50% 25%;
+  box-shadow: 0 0 0 5px var(--hl-bg), 0 0 0 7px var(--hl-sky);
+}
+
+/* ---------- 10. Research ---------------------------------------------- */
+body .hais-research-projects { margin-top: clamp(2.5rem, 2rem + 2vw, 4rem) !important; }
+body .hais-research-projects > .hais-lead { max-width: 46rem; margin-top: 1.25rem; }
+/* Tabs: a pill toggle; the visible panel follows the URL fragment (pure CSS, works in WordPress). */
+body .hais-tabs {
+  display: inline-flex !important;
+  gap: 0.25rem !important;
+  margin: 2.5rem 0 2rem !important;
+  padding: 0.3rem;
+  border-radius: var(--hl-pill);
+  background: var(--hl-mist);
+  border: 1px solid var(--hl-line);
+}
+body .hais-tabs .wp-block-button__link {
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  background: transparent !important;
+  color: var(--hl-muted) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body .hais-tabs .wp-block-button__link:hover { color: var(--hl-ink) !important; }
+body .hais-tabs .wp-block-button:first-child .wp-block-button__link,
+body:has(#past:target) .hais-tabs .wp-block-button:last-child .wp-block-button__link {
+  background: var(--hl-bg) !important;
+  color: var(--hl-ink) !important;
+  box-shadow: 0 1px 2px rgba(11, 27, 46, 0.08), 0 4px 12px -4px rgba(11, 27, 46, 0.14) !important;
+}
+body:has(#past:target) .hais-tabs .wp-block-button:first-child .wp-block-button__link { background: transparent !important; color: var(--hl-muted) !important; box-shadow: none !important; }
+body .hais-tab-panel { scroll-margin-top: 10rem; margin: 0 !important; }
+body .hais-tab-panel > .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body .hais-tab-panel#past { display: none; }
+body:has(#past:target) .hais-tab-panel#past { display: block; }
+body:has(#past:target) .hais-tab-panel#ongoing { display: none; }
+
+/* ---------- 11. Teaching: a bento grid --------------------------------- */
+/* Tiles of different sizes on a 12-column grid: the flagship course leads (8 columns, two rows), the award
+   and the places beside it, the other two courses share the next row. Serious: square-ish corners, plain
+   fact lines, no hover lift. */
+body .entry-content > h2.wp-block-heading.alignwide { margin-top: var(--hl-section) !important; }
+body .hais-bento {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--hl-gap) !important;
+  margin-top: 2rem !important;
+}
+body .hais-bento > * { margin: 0 !important; }
+body .hais-tile {
+  background: var(--hl-bg);
+  border: 1px solid var(--hl-line);
+  border-radius: var(--hl-radius);
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+}
+body .hais-tile > * { margin-top: 0; margin-bottom: 0; }
+body .hais-tile > * + * { margin-top: 0.85rem !important; }
+body .hais-tile-lead { grid-column: span 8; grid-row: span 2; background: linear-gradient(180deg, var(--hl-bg), var(--hl-mist)); }
+body .hais-tile-award { grid-column: span 4; background: linear-gradient(140deg, var(--hl-ocean-dark), var(--hl-ocean)); border-color: transparent; color: #FFFFFF; }
+body .hais-tile-places { grid-column: span 4; background: var(--hl-mist); }
+body .hais-tile-half { grid-column: span 6; }
+body .hais-tile h3.wp-block-heading { font-size: var(--hl-size-title) !important; line-height: 1.3; }
+body .hais-tile-lead h3.wp-block-heading { font-size: var(--hl-size-h3) !important; }
+body .hais-tile-lead > p:not(.hais-facts):not(.hais-card-meta):not(.hais-lead) { font-size: 0.96875rem; }
+body .hais-tile-half > p:last-child { font-size: 0.96875rem; }
+body .hais-facts { font-size: var(--hl-size-small) !important; font-weight: 700; color: var(--hl-ocean); }
+body .hais-tile-kicker { font-size: var(--hl-size-small) !important; font-weight: 700; color: var(--hl-muted); }
+body .hais-tile-award .hais-tile-kicker { color: #D3ECF8; }
+body .hais-award { font-size: var(--hl-size-lead) !important; line-height: 1.45; font-weight: 500; }
+body .hais-tile-award .hais-award,
+body .hais-tile-award a:not(.wp-element-button) { color: #FFFFFF; }
+body .hais-tile-award a:not(.wp-element-button) { text-decoration-color: rgba(255, 255, 255, 0.6); }
+body .hais-tile-list { font-size: var(--hl-size-ui); line-height: 1.9; color: var(--hl-ink); }
+@media (max-width: 1000px) {
+  body .hais-tile-lead { grid-column: span 12; grid-row: auto; }
+  body .hais-tile-award, body .hais-tile-places, body .hais-tile-half { grid-column: span 6; }
+}
+@media (max-width: 680px) {
+  body .hais-bento > * { grid-column: span 12 !important; }
+}
+body .hais-cta { align-items: center !important; }
+body .hais-cta .wp-block-buttons { justify-content: flex-end; }
+@media (max-width: 781px) { body .hais-cta .wp-block-buttons { justify-content: flex-start; } }
+
+/* ---------- 12. Collaborations ------------------------------------------ */
+body .hais-offer { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+body .hais-offer > :not(.hais-card-image) { margin-inline: clamp(1.25rem, 1rem + 1vw, 1.75rem) !important; }
+body .hais-offer > .wp-block-buttons { margin-top: auto !important; padding-top: 1.25rem; padding-bottom: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+body .hais-card-image { margin: 0 !important; }
+body .hais-card-image img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0 !important; display: block; }
+body .hais-offer .hais-card-meta { margin-top: 1.25rem !important; color: var(--hl-ocean); font-family: var(--hl-font-head); font-weight: 700; }
+body .hais-offer h3.wp-block-heading { font-size: var(--hl-size-h3) !important; }
+body .hais-partners { margin-top: 2rem !important; }
+body .hais-partner-group + .hais-partner-group { margin-top: 2.5rem; }
+body .hais-subhead { font-size: var(--hl-size-title) !important; margin-bottom: 1rem !important; }
+body .hais-partner-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.75rem !important; }
+body .hais-partner-grid > * { margin: 0 !important; }
+@media (max-width: 1000px) { body .hais-partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 680px) { body .hais-partner-grid { grid-template-columns: minmax(0, 1fr) !important; } }
+body .hais-partner { padding: 1rem 1.25rem; border-radius: var(--hl-radius-sm); background: var(--hl-mist); border: 1px solid var(--hl-line); }
+body .hais-partner > * { margin: 0 !important; }
+body .hais-partner > * + * { margin-top: 0.25rem !important; }
+body .hais-talks-upcoming { margin-top: 2rem !important; }
+body .hais-talks-upcoming > * + * { margin-top: var(--hl-gap) !important; }
+body .hais-band-soft > .hais-subhead { margin-top: 3rem !important; }
+body .hais-talk-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: var(--hl-gap) !important; }
+body .hais-talk-grid > * { margin: 0 !important; }
+@media (max-width: 1000px) { body .hais-talk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 680px) { body .hais-talk-grid { grid-template-columns: minmax(0, 1fr) !important; } }
+body .hais-talk { background: var(--hl-bg); border: 1px solid var(--hl-line); border-radius: var(--hl-radius); padding: 1.5rem; transition: transform 0.25s var(--hl-ease), box-shadow 0.25s var(--hl-ease); }
+body .hais-talk:hover { transform: translateY(-3px); box-shadow: var(--hl-shadow-hover); }
+body .hais-talk > * { margin: 0 !important; }
+body .hais-talk > * + * { margin-top: 0.5rem !important; }
+body .hais-talk h3.wp-block-heading { font-size: var(--hl-size-title) !important; }
+body .hais-note { margin-top: 1rem; font-size: var(--hl-size-small); color: var(--hl-muted); }
+
+/* ---------- 13. Team ------------------------------------------------- */
+body .hais-team-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 2.5rem var(--hl-gap) !important;
+  margin-top: 3.5rem !important;
+}
+@media (max-width: 1000px) { body .hais-team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (max-width: 680px) { body .hais-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.75rem 1rem !important; } }
+body .hais-team-grid > * { margin: 0 !important; }
+body .hais-person > * { margin: 0 !important; }
+body .hais-avatar { overflow: hidden; border-radius: var(--hl-radius); }
+body .hais-avatar img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--hl-radius) !important; background: var(--hl-mist); transition: transform 0.4s var(--hl-ease); }
+body .hais-person:hover .hais-avatar img { transform: scale(1.04); }
+body .hais-person h3.wp-block-heading { margin-top: 1rem !important; font-size: 1.0625rem !important; font-weight: 700; letter-spacing: -0.01em; }
+body .hais-person-role { margin-top: 0.25rem !important; font-size: var(--hl-size-small) !important; font-weight: 600; color: var(--hl-ocean); }
+body .hais-person-details { margin-top: 0.25rem !important; font-size: var(--hl-size-small) !important; line-height: 1.5; color: var(--hl-muted); }
+/* The group photo: large, raised, its caption on a chip over the corner. */
+body .hais-team-photo { position: relative; margin-top: var(--hl-section) !important; }
+body .hais-team-photo img { width: 100%; height: auto; border-radius: var(--hl-radius) !important; box-shadow: var(--hl-shadow-hover); }
+body .hais-team-photo figcaption {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--hl-pill);
+  background: rgba(11, 27, 46, 0.78);
+  color: var(--hl-on-dark) !important;
+  font-family: var(--hl-font-head);
+  font-weight: 600;
+}
+body .hais-team-photo + h2 { margin-top: var(--hl-section) !important; }
+body .hais-past-table { margin-top: 1.5rem !important; }
+body .wp-block-table table { width: 100%; border-collapse: collapse; }
+body .wp-block-table :where(th, td) { border: 0; border-bottom: 1px solid var(--hl-line); padding: 0.85rem 1rem 0.85rem 0; text-align: left; }
+body .wp-block-table thead { border: 0; }
+body .wp-block-table thead th { font-family: var(--hl-font-head); font-size: var(--hl-size-small); font-weight: 700; color: var(--hl-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+body .wp-block-table td strong { color: var(--hl-ink); }
+
+/* ---------- 14. Footer: light -------------------------------------- */
+body footer.wp-block-template-part { margin-top: var(--hl-section); background: var(--hl-mist); border-top: 1px solid var(--hl-line); color: var(--hl-text); }
+body:has(.entry-content > .wp-block-group.alignfull:last-child) footer.wp-block-template-part { margin-top: 0; }
+body footer .wp-block-site-title a:not(.wp-element-button) { color: var(--hl-ink); }
+body footer .wp-block-site-tagline { color: var(--hl-muted); }
+body footer.wp-block-template-part .wp-block-column h2.wp-block-heading { font-size: var(--hl-size-ui) !important; font-weight: 700; letter-spacing: 0; color: var(--hl-ink); }
+body footer .wp-block-navigation { font-size: var(--hl-size-small); }
+body footer .wp-block-navigation a.wp-block-navigation-item__content,
+body footer a:not(.wp-element-button) { color: var(--hl-text); text-decoration: none; }
+body footer .wp-block-navigation a.wp-block-navigation-item__content:hover,
+body footer a:not(.wp-element-button):hover { color: var(--hl-ocean); }
+
+/* ---------- 15. Motion ------------------------------------------------ */
+/* One moment: cards and tiles rise into place as they scroll into view. Pure CSS (scroll-driven
+   animation); browsers without it, and visitors who prefer reduced motion, see everything in place. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body :where(.hais-card, .hais-tile, .hais-talk, .hais-person, .hais-partner) {
+      animation: hl-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes hl-rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  body *, body *::before, body *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  body .hais-card:hover, body .hais-talk:hover, body .wp-block-button__link:hover { transform: none; }
+}

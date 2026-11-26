@@ -1,0 +1,13 @@
+{
+  "name": "haislab-website",
+  "version": "1.0.0",
+  "description": "Redesign preview of haislab.com (HAIS Lab, Bern University of Applied Sciences)",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "cd haislab-local && node snapshot.mjs",
+    "start": "cd haislab-local && node serve.mjs",
+    "preview": "npm run build && npm run start"
+  }
+}

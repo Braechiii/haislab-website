@@ -1,0 +1,22 @@
+# Built by `npm run build` (node snapshot.mjs): downloaded pages, rebuilt any time
+haislab-local/original/
+haislab-local/site/**/index.html
+
+# Dependencies (none are needed) and editor/OS files
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*~
+
+# Local notes and tool settings stay out of the shared repository
+.env
+.env.*
+.claude/
+.hallmark/
+.impeccable/
+.agents/
+CLAUDE.md
+PRODUCT.md
+*Name clash*
